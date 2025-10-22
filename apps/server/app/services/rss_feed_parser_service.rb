@@ -1,8 +1,9 @@
 require "nokogiri"
 
 class RssFeedParserService
-  def initialize(xml_parser: Nokogiri::XML)
+  def initialize(xml_parser: Nokogiri::XML, sanitizer: HtmlSanitizerService.new)
     @xml_parser = xml_parser
+    @sanitizer = sanitizer
   end
 
   def call(xml_string)
@@ -28,11 +29,14 @@ class RssFeedParserService
 
   def parse_feed_items(doc)
     doc.css("item").map do |item|
+      raw_description = item.at_css("description")&.text
+      raw_content = item.at_xpath("content:encoded")&.text
+
       {
         title: item.at_css("title")&.text,
         link: item.at_css("link")&.text,
-        description: item.at_css("description")&.text,
-        content: item.at_xpath("content:encoded")&.text,
+        description: @sanitizer.call(raw_description),
+        content: @sanitizer.call(raw_content),
         guid: item.at_css("guid")&.text,
         image: item.at_css("enclosure")&.[]("url")
       }
