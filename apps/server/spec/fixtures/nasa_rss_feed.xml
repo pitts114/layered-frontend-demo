@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+    <title>NASA Image of the Day</title>
+    <description>The latest NASA "Image of the Day" image.</description>
+    <link>https://www.nasa.gov/image-of-the-day/</link>
+        <item>
+            <title>Jupiter's Volcanic Moon Io</title>
+            <link>https://www.nasa.gov/image-detail/nasa-october-2025-4k-3840x2160/</link>
+            <description>During its close flyby of Jupiter's moon Io on December 30, 2023, NASA's Juno spacecraft captured some of the most detailed imagery ever of Io's volcanic surface.</description>
+            <enclosure url="https://www.nasa.gov/wp-content/uploads/2025/09/nasa-october-2025-4k-3840x2160-1.jpg" length="637594" type="image/jpeg" />
+            <guid isPermaLink="false">https://www.nasa.gov/image-detail/nasa-october-2025-4k-3840x2160/</guid>
+        </item>
+        <item>
+            <title>Hubble Surveys Cloudy Cluster</title>
+            <link>https://www.nasa.gov/image-detail/hubble-lmc-n44c-potw2536a/</link>
+            <description>This NASA/ESA Hubble Space Telescope image features the nebula LMC N44C.</description>
+            <enclosure url="https://www.nasa.gov/wp-content/uploads/2025/09/hubble-lmc-n44c-potw2536a.jpg" length="462002" type="image/jpeg" />
+            <guid isPermaLink="false">https://www.nasa.gov/image-detail/hubble-lmc-n44c-potw2536a/</guid>
+        </item>
+</channel>
+</rss>
