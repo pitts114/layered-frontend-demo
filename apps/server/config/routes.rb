@@ -17,6 +17,9 @@ Rails.application.routes.draw do
   # RSS Feed URLs
   resources :rss_feed_urls, only: [ :index, :new, :create ]
 
+  # Feed - all RSS feed items
+  get "feed", to: "feed#index"
+
   # Search RSS feed items
   get "search", to: "search#index"
 
