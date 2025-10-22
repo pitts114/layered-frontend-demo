@@ -15,6 +15,18 @@ libs/
   api-client/      # API client for backend
 ```
 
+## Screenshots
+
+### RSS Feed Page
+Browse and search through RSS feed items with read/unread tracking:
+
+![RSS Feed Page](./rss_feed.png)
+
+### Feed Item Detail
+View individual feed items with full content and source information:
+
+![Feed Item Detail](./feed_item.png)
+
 ## Setup
 
 ### Prerequisites
