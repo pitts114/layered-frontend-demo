@@ -102,6 +102,58 @@ describe('RssFeedItemPage', () => {
       ).toBeInTheDocument();
     });
 
+    it('renders sanitized HTML content correctly', () => {
+      const itemWithHtmlContent: RssFeedItem = {
+        ...createMockFeedItem(),
+        content: '<p>This is <strong>bold text</strong> and <em>italic text</em>.</p>',
+      };
+
+      mockUseLocation.mockReturnValue({
+        state: { item: itemWithHtmlContent },
+        pathname: '/feed/123',
+        search: '',
+        hash: '',
+        key: 'default',
+      });
+
+      const { container } = renderWithRouter(<RssFeedItemPage />);
+
+      expect(container.querySelector('p')).toBeInTheDocument();
+      expect(container.querySelector('strong')).toBeInTheDocument();
+      expect(container.querySelector('em')).toBeInTheDocument();
+      expect(screen.getByText('bold text')).toBeInTheDocument();
+      expect(screen.getByText('italic text')).toBeInTheDocument();
+    });
+
+    it('renders complex HTML with lists and links', () => {
+      const itemWithComplexHtml: RssFeedItem = {
+        ...createMockFeedItem(),
+        content: `
+          <h2>Article Title</h2>
+          <p>Introduction with <a href="https://example.com">a link</a>.</p>
+          <ul>
+            <li>First point</li>
+            <li>Second point</li>
+          </ul>
+        `,
+      };
+
+      mockUseLocation.mockReturnValue({
+        state: { item: itemWithComplexHtml },
+        pathname: '/feed/123',
+        search: '',
+        hash: '',
+        key: 'default',
+      });
+
+      const { container } = renderWithRouter(<RssFeedItemPage />);
+
+      expect(container.querySelector('h2')).toBeInTheDocument();
+      expect(container.querySelector('ul')).toBeInTheDocument();
+      expect(container.querySelector('li')).toBeInTheDocument();
+      expect(container.querySelector('a[href="https://example.com"]')).toBeInTheDocument();
+    });
+
     it('renders the feed source badge', () => {
       renderWithRouter(<RssFeedItemPage />);
 

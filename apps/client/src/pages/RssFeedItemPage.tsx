@@ -78,7 +78,10 @@ export const RssFeedItemPage = () => {
 
           {/* Content */}
           <Box className="prose dark:prose-invert max-w-none">
-            <Text variant="body1">{item.content || item.description}</Text>
+            <div
+              className="text-base text-gray-900 dark:text-gray-100"
+              dangerouslySetInnerHTML={{ __html: item.content || item.description || '' }}
+            />
           </Box>
 
           {/* Feed Information */}
