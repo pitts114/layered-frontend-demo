@@ -218,4 +218,93 @@ describe('ApiClient - Integration Tests', () => {
       expect(result.error).toBeDefined();
     });
   });
+
+  describe('RSS Feed', () => {
+    it('should get all feed items from seeded NASA feed', async () => {
+      const result = await apiClient.getFeed();
+
+      expect(result.error).toBeUndefined();
+      expect(result.data).toBeDefined();
+      expect(result.data?.results).toBeDefined();
+      expect(result.data?.count).toBeGreaterThanOrEqual(2);
+
+      // Check that we have the seeded NASA feed items
+      const results = result.data!.results;
+      expect(results.length).toBeGreaterThanOrEqual(2);
+
+      // Verify feed structure
+      const firstItem = results[0];
+      expect(firstItem).toBeDefined();
+      expect(firstItem!.id).toBeDefined();
+      expect(firstItem!.title).toBeDefined();
+      expect(firstItem!.description).toBeDefined();
+      expect(firstItem!.link).toBeDefined();
+      expect(firstItem!.created_at).toBeDefined();
+      expect(firstItem!.rss_feed).toBeDefined();
+      expect(firstItem!.rss_feed.title).toBe('NASA Image of the Day');
+      expect(firstItem!.rss_feed.description).toBe('The latest NASA "Image of the Day" image.');
+      expect(firstItem!.rss_feed.link).toBe('https://www.nasa.gov/image-of-the-day/');
+
+      // Verify we have the expected items from the fixture
+      const titles = results.map((item) => item.title);
+      expect(titles).toContain("Jupiter's Volcanic Moon Io");
+      expect(titles).toContain('Hubble Surveys Cloudy Cluster');
+    });
+
+    it('should search feed items by query', async () => {
+      const result = await apiClient.searchFeed('Jupiter');
+
+      expect(result.error).toBeUndefined();
+      expect(result.data).toBeDefined();
+      expect(result.data?.results).toBeDefined();
+      expect(result.data?.count).toBeGreaterThanOrEqual(1);
+
+      // Check that results contain Jupiter-related item
+      const results = result.data!.results;
+      expect(results.length).toBeGreaterThanOrEqual(1);
+
+      const jupiterItem = results.find((item) => item.title.includes('Jupiter'));
+      expect(jupiterItem).toBeDefined();
+      expect(jupiterItem?.title).toBe("Jupiter's Volcanic Moon Io");
+      expect(jupiterItem?.description).toContain('Juno spacecraft');
+    });
+
+    it('should search feed items case-insensitively', async () => {
+      const result = await apiClient.searchFeed('hubble');
+
+      expect(result.error).toBeUndefined();
+      expect(result.data).toBeDefined();
+      expect(result.data?.count).toBeGreaterThanOrEqual(1);
+
+      const results = result.data!.results;
+      const hubbleItem = results.find((item) => item.title.includes('Hubble'));
+      expect(hubbleItem).toBeDefined();
+      expect(hubbleItem?.title).toBe('Hubble Surveys Cloudy Cluster');
+    });
+
+    it('should search across feed title, item title, and description', async () => {
+      const result = await apiClient.searchFeed('NASA');
+
+      expect(result.error).toBeUndefined();
+      expect(result.data).toBeDefined();
+
+      // Should find items because "NASA" is in the feed title
+      expect(result.data?.count).toBeGreaterThanOrEqual(2);
+
+      const results = result.data!.results;
+      // All items should have NASA feed as parent
+      results.forEach((item) => {
+        expect(item.rss_feed.title).toBe('NASA Image of the Day');
+      });
+    });
+
+    it('should return empty results for non-matching search', async () => {
+      const result = await apiClient.searchFeed('nonexistentterm123456');
+
+      expect(result.error).toBeUndefined();
+      expect(result.data).toBeDefined();
+      expect(result.data?.results).toEqual([]);
+      expect(result.data?.count).toBe(0);
+    });
+  });
 });
