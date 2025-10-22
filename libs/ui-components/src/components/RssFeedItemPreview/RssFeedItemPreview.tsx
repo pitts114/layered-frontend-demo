@@ -25,6 +25,10 @@ export interface RssFeedItemPreviewProps extends React.HTMLAttributes<HTMLDivEle
    * Click handler called when the component is clicked
    */
   onClick?: () => void;
+  /**
+   * Whether this feed item has been read
+   */
+  read?: boolean;
 }
 
 export const RssFeedItemPreview: React.FC<RssFeedItemPreviewProps> = ({
@@ -35,6 +39,7 @@ export const RssFeedItemPreview: React.FC<RssFeedItemPreviewProps> = ({
   imagePosition = 'left',
   className = '',
   onClick,
+  read = false,
   ...props
 }) => {
   const hasContent = title || image || description;
@@ -76,7 +81,7 @@ export const RssFeedItemPreview: React.FC<RssFeedItemPreviewProps> = ({
     <div
       className={`bg-white dark:bg-gray-900 rounded-lg shadow-md hover:shadow-lg transition-shadow border border-gray-200 dark:border-gray-700 overflow-hidden cursor-pointer ${
         imagePosition === 'top' ? 'flex flex-col' : 'flex flex-row'
-      } ${className}`}
+      } ${read ? 'opacity-60' : ''} ${className}`}
       onClick={onClick}
       {...props}
     >

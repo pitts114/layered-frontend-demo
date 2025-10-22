@@ -26,16 +26,15 @@ const FeedItemWithReadStatus = ({
   const isRead = useAppSelector(state => selectIsItemRead(state, item.id));
 
   return (
-    <div className={isRead ? 'opacity-60' : ''}>
-      <RssFeedItemPreview
-        title={item.title}
-        description={item.description}
-        image={item.image || undefined}
-        imageAlt={item.title}
-        imagePosition="left"
-        onClick={() => onClick(item)}
-      />
-    </div>
+    <RssFeedItemPreview
+      title={item.title}
+      description={item.description}
+      image={item.image || undefined}
+      imageAlt={item.title}
+      imagePosition="left"
+      read={isRead}
+      onClick={() => onClick(item)}
+    />
   );
 };
 

@@ -153,4 +153,19 @@ describe('RssFeedItemPreview', () => {
     const component = screen.getByText('Test').closest('div');
     await expect(user.click(component!)).resolves.not.toThrow();
   });
+
+  it('applies opacity when read is true', () => {
+    const { container } = render(<RssFeedItemPreview title="Test" read={true} />);
+    expect(container.firstChild).toHaveClass('opacity-60');
+  });
+
+  it('does not apply opacity when read is false', () => {
+    const { container } = render(<RssFeedItemPreview title="Test" read={false} />);
+    expect(container.firstChild).not.toHaveClass('opacity-60');
+  });
+
+  it('does not apply opacity by default', () => {
+    const { container } = render(<RssFeedItemPreview title="Test" />);
+    expect(container.firstChild).not.toHaveClass('opacity-60');
+  });
 });
