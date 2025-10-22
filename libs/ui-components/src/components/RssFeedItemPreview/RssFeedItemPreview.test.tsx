@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { RssFeedItemPreview } from './RssFeedItemPreview';
 
 describe('RssFeedItemPreview', () => {
@@ -14,12 +15,7 @@ describe('RssFeedItemPreview', () => {
   });
 
   it('renders image when provided', () => {
-    render(
-      <RssFeedItemPreview
-        image="https://example.com/image.jpg"
-        imageAlt="Test image"
-      />
-    );
+    render(<RssFeedItemPreview image="https://example.com/image.jpg" imageAlt="Test image" />);
     const img = screen.getByAltText('Test image');
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute('src', 'https://example.com/image.jpg');
@@ -57,19 +53,13 @@ describe('RssFeedItemPreview', () => {
 
   it('renders with image on top when specified', () => {
     const { container } = render(
-      <RssFeedItemPreview
-        title="Test"
-        image="https://example.com/image.jpg"
-        imagePosition="top"
-      />
+      <RssFeedItemPreview title="Test" image="https://example.com/image.jpg" imagePosition="top" />
     );
     expect(container.firstChild).toHaveClass('flex-col');
   });
 
   it('accepts custom className', () => {
-    const { container } = render(
-      <RssFeedItemPreview title="Test" className="custom-class" />
-    );
+    const { container } = render(<RssFeedItemPreview title="Test" className="custom-class" />);
     expect(container.firstChild).toHaveClass('custom-class');
   });
 
@@ -109,5 +99,58 @@ describe('RssFeedItemPreview', () => {
   it('applies dark mode classes', () => {
     const { container } = render(<RssFeedItemPreview title="Test" />);
     expect(container.firstChild).toHaveClass('dark:bg-gray-900', 'dark:border-gray-700');
+  });
+
+  it('calls onClick when component is clicked', async () => {
+    const user = userEvent.setup();
+    const handleClick = vi.fn();
+    render(<RssFeedItemPreview title="Test" onClick={handleClick} />);
+
+    const component = screen.getByText('Test').closest('div');
+    await user.click(component!);
+
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('calls onClick when clicking on image', async () => {
+    const user = userEvent.setup();
+    const handleClick = vi.fn();
+    render(
+      <RssFeedItemPreview
+        title="Test"
+        image="https://example.com/image.jpg"
+        onClick={handleClick}
+      />
+    );
+
+    const image = screen.getByAltText('Feed item image');
+    await user.click(image);
+
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('calls onClick when clicking on description', async () => {
+    const user = userEvent.setup();
+    const handleClick = vi.fn();
+    render(
+      <RssFeedItemPreview
+        title="Test"
+        description="Click me"
+        onClick={handleClick}
+      />
+    );
+
+    const description = screen.getByText('Click me');
+    await user.click(description);
+
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not error when clicked without onClick handler', async () => {
+    const user = userEvent.setup();
+    render(<RssFeedItemPreview title="Test" />);
+
+    const component = screen.getByText('Test').closest('div');
+    await expect(user.click(component!)).resolves.not.toThrow();
   });
 });

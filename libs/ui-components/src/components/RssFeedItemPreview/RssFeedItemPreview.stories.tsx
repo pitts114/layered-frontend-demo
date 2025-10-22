@@ -58,7 +58,8 @@ export const ImageTop: Story = {
 export const ImageLeft: Story = {
   args: {
     title: 'Space Exploration Update',
-    description: 'Latest developments in space exploration and research missions around the solar system.',
+    description:
+      'Latest developments in space exploration and research missions around the solar system.',
     image: 'https://www.nasa.gov/wp-content/uploads/2025/09/nasa-october-2025-4k-3840x2160-1.jpg',
     imageAlt: 'Space image',
     imagePosition: 'left',

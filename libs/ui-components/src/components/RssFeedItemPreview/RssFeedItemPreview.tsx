@@ -21,6 +21,10 @@ export interface RssFeedItemPreviewProps extends React.HTMLAttributes<HTMLDivEle
    * Whether to show the image on top (true) or left (false)
    */
   imagePosition?: 'top' | 'left';
+  /**
+   * Click handler called when the component is clicked
+   */
+  onClick?: () => void;
 }
 
 export const RssFeedItemPreview: React.FC<RssFeedItemPreviewProps> = ({
@@ -30,6 +34,7 @@ export const RssFeedItemPreview: React.FC<RssFeedItemPreviewProps> = ({
   imageAlt = 'Feed item image',
   imagePosition = 'left',
   className = '',
+  onClick,
   ...props
 }) => {
   const hasContent = title || image || description;
@@ -49,12 +54,7 @@ export const RssFeedItemPreview: React.FC<RssFeedItemPreviewProps> = ({
             : 'w-32 h-32 rounded-l-lg md:w-48 md:h-48'
         }`}
       >
-        <img
-          src={image}
-          alt={imageAlt}
-          className="w-full h-full object-cover"
-          loading="lazy"
-        />
+        <img src={image} alt={imageAlt} className="w-full h-full object-cover" loading="lazy" />
       </div>
     );
   };
@@ -67,9 +67,7 @@ export const RssFeedItemPreview: React.FC<RssFeedItemPreviewProps> = ({
         </h3>
       )}
       {description && (
-        <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
-          {description}
-        </p>
+        <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3">{description}</p>
       )}
     </div>
   );
@@ -79,6 +77,7 @@ export const RssFeedItemPreview: React.FC<RssFeedItemPreviewProps> = ({
       className={`bg-white dark:bg-gray-900 rounded-lg shadow-md hover:shadow-lg transition-shadow border border-gray-200 dark:border-gray-700 overflow-hidden cursor-pointer ${
         imagePosition === 'top' ? 'flex flex-col' : 'flex flex-row'
       } ${className}`}
+      onClick={onClick}
       {...props}
     >
       {imagePosition === 'top' ? (
