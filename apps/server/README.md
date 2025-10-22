@@ -1,24 +1,10 @@
-# README
+# Server
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Server
+`bundle exec rails server`
 
-Things you may want to cover:
+Sidekiq
+`bundle exec sidekiq`
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Scheduler
+`bundle exec clockwork clock.rb`
