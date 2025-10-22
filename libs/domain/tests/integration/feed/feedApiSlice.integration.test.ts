@@ -44,6 +44,7 @@ describe('Feed Integration Tests', () => {
       expect(firstItem!.id).toBeDefined();
       expect(firstItem!.title).toBeDefined();
       expect(firstItem!.description).toBeDefined();
+      expect(firstItem!.content).toBeDefined();
       expect(firstItem!.link).toBeDefined();
       expect(firstItem!.guid).toBeDefined();
       expect(firstItem!.created_at).toBeDefined();

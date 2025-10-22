@@ -10,6 +10,7 @@ RSpec.describe CreateRssFeedItemService do
         title: "Test Article",
         link: "https://example.com/article",
         description: "Article description",
+        content: "Full article content here",
         guid: "unique-guid-123",
         image: "https://example.com/image.jpg",
         rss_feed_id: "feed-uuid-123"
@@ -24,6 +25,7 @@ RSpec.describe CreateRssFeedItemService do
         title: "Test Article",
         link: "https://example.com/article",
         description: "Article description",
+        content: "Full article content here",
         guid: "unique-guid-123",
         image: "https://example.com/image.jpg"
       ).and_return(rss_feed_item)

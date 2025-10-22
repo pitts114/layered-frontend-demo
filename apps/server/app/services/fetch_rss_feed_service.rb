@@ -38,6 +38,7 @@ class FetchRssFeedService
         title: item_data[:title],
         link: item_data[:link],
         description: item_data[:description],
+        content: item_data[:content],
         guid: item_data[:guid],
         image: item_data[:image]
       )

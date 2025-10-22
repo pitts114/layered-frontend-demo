@@ -17,9 +17,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_22_143335) do
 
   create_table "rss_feed_items", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "rss_feed_id", null: false
-    t.string "title", null: false
+    t.string "title"
     t.string "link"
     t.text "description"
+    t.text "content"
     t.string "guid"
     t.string "image"
     t.datetime "created_at", null: false

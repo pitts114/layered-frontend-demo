@@ -24,6 +24,8 @@ const createMockFeedItem = (): RssFeedItem => ({
   title: 'NASA Discovers Water on Mars',
   description:
     'Scientists at NASA have made an incredible discovery of water on the surface of Mars, potentially indicating past or present life.',
+  content:
+    'Scientists at NASA have made an incredible discovery of water on the surface of Mars, potentially indicating past or present life. This groundbreaking finding opens up new possibilities for understanding the history of Mars and the potential for life beyond Earth.',
   link: 'https://nasa.gov/mars-water',
   guid: 'guid-123',
   image: 'https://nasa.gov/image.jpg',
@@ -64,6 +66,35 @@ describe('RssFeedItemPage', () => {
     });
 
     it('renders the feed item description', () => {
+      renderWithRouter(<RssFeedItemPage />);
+
+      expect(
+        screen.getByText(/Scientists at NASA have made an incredible discovery/)
+      ).toBeInTheDocument();
+    });
+
+    it('renders content when available', () => {
+      renderWithRouter(<RssFeedItemPage />);
+
+      expect(
+        screen.getByText(/This groundbreaking finding opens up new possibilities/)
+      ).toBeInTheDocument();
+    });
+
+    it('falls back to description when content is not available', () => {
+      const itemWithoutContent: RssFeedItem = {
+        ...createMockFeedItem(),
+        content: null,
+      };
+
+      mockUseLocation.mockReturnValue({
+        state: { item: itemWithoutContent },
+        pathname: '/feed/123',
+        search: '',
+        hash: '',
+        key: 'default',
+      });
+
       renderWithRouter(<RssFeedItemPage />);
 
       expect(

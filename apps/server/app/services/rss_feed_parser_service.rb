@@ -32,6 +32,7 @@ class RssFeedParserService
         title: item.at_css("title")&.text,
         link: item.at_css("link")&.text,
         description: item.at_css("description")&.text,
+        content: item.at_xpath("content:encoded")&.text,
         guid: item.at_css("guid")&.text,
         image: item.at_css("enclosure")&.[]("url")
       }

@@ -59,6 +59,7 @@ export interface RssFeedItem {
   id: string;
   title: string;
   description: string;
+  content: string | null;
   link: string;
   guid: string;
   image: string | null;

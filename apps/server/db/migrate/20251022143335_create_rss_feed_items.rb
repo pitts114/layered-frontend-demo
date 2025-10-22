@@ -5,6 +5,7 @@ class CreateRssFeedItems < ActiveRecord::Migration[8.0]
       t.string :title
       t.string :link
       t.text :description
+      t.text :content
       t.string :guid
       t.string :image
 

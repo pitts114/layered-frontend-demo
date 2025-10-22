@@ -35,6 +35,7 @@ RSpec.describe FetchRssFeedService do
             title: "Jupiter's Volcanic Moon Io",
             link: "https://www.nasa.gov/image-detail/io/",
             description: "Juno spacecraft captured imagery",
+            content: "Full article content about Io",
             guid: "guid-1",
             image: "https://www.nasa.gov/image1.jpg"
           },
@@ -42,6 +43,7 @@ RSpec.describe FetchRssFeedService do
             title: "Hubble Surveys Cloudy Cluster",
             link: "https://www.nasa.gov/image-detail/hubble/",
             description: "Hubble Space Telescope image",
+            content: "Full article content about Hubble",
             guid: "guid-2",
             image: "https://www.nasa.gov/image2.jpg"
           }
@@ -76,6 +78,7 @@ RSpec.describe FetchRssFeedService do
         title: "Jupiter's Volcanic Moon Io",
         link: "https://www.nasa.gov/image-detail/io/",
         description: "Juno spacecraft captured imagery",
+        content: "Full article content about Io",
         guid: "guid-1",
         image: "https://www.nasa.gov/image1.jpg"
       ).and_return(feed_item)
@@ -85,6 +88,7 @@ RSpec.describe FetchRssFeedService do
         title: "Hubble Surveys Cloudy Cluster",
         link: "https://www.nasa.gov/image-detail/hubble/",
         description: "Hubble Space Telescope image",
+        content: "Full article content about Hubble",
         guid: "guid-2",
         image: "https://www.nasa.gov/image2.jpg"
       ).and_return(feed_item)

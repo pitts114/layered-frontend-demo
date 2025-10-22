@@ -37,7 +37,8 @@ parsed_data[:items].each do |item|
     link: item[:link],
     description: item[:description],
     guid: item[:guid],
-    image: item[:image]
+    image: item[:image],
+    content: item[:content]
   )
 end
 

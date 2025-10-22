@@ -25,6 +25,7 @@ RSpec.describe RssFeedParserService do
         title: "Jupiter's Volcanic Moon Io",
         link: "https://www.nasa.gov/image-detail/nasa-october-2025-4k-3840x2160/",
         description: "During its close flyby of Jupiter's moon Io on December 30, 2023, NASA's Juno spacecraft captured some of the most detailed imagery ever of Io's volcanic surface.",
+        content: "During its close flyby of Jupiter's moon Io on December 30, 2023, NASA's Juno spacecraft captured some of the most detailed imagery ever of Io's volcanic surface. The Juno spacecraft has been orbiting Jupiter since 2016, providing unprecedented views of the gas giant and its moons.",
         guid: "https://www.nasa.gov/image-detail/nasa-october-2025-4k-3840x2160/",
         image: "https://www.nasa.gov/wp-content/uploads/2025/09/nasa-october-2025-4k-3840x2160-1.jpg"
       )
@@ -33,6 +34,7 @@ RSpec.describe RssFeedParserService do
         title: "Hubble Surveys Cloudy Cluster",
         link: "https://www.nasa.gov/image-detail/hubble-lmc-n44c-potw2536a/",
         description: "This NASA/ESA Hubble Space Telescope image features the nebula LMC N44C.",
+        content: "This NASA/ESA Hubble Space Telescope image features the nebula LMC N44C. Located in the Large Magellanic Cloud, this emission nebula is approximately 160,000 light-years away from Earth in the constellation Dorado.",
         guid: "https://www.nasa.gov/image-detail/hubble-lmc-n44c-potw2536a/",
         image: "https://www.nasa.gov/wp-content/uploads/2025/09/hubble-lmc-n44c-potw2536a.jpg"
       )
