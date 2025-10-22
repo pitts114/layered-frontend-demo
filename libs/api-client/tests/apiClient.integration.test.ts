@@ -246,7 +246,7 @@ describe('ApiClient - Integration Tests', () => {
       expect(firstItem!.rss_feed.link).toBe('https://www.nasa.gov/image-of-the-day/');
 
       // Verify we have the expected items from the fixture
-      const titles = results.map((item) => item.title);
+      const titles = results.map(item => item.title);
       expect(titles).toContain("Jupiter's Volcanic Moon Io");
       expect(titles).toContain('Hubble Surveys Cloudy Cluster');
     });
@@ -263,7 +263,7 @@ describe('ApiClient - Integration Tests', () => {
       const results = result.data!.results;
       expect(results.length).toBeGreaterThanOrEqual(1);
 
-      const jupiterItem = results.find((item) => item.title.includes('Jupiter'));
+      const jupiterItem = results.find(item => item.title.includes('Jupiter'));
       expect(jupiterItem).toBeDefined();
       expect(jupiterItem?.title).toBe("Jupiter's Volcanic Moon Io");
       expect(jupiterItem?.description).toContain('Juno spacecraft');
@@ -277,7 +277,7 @@ describe('ApiClient - Integration Tests', () => {
       expect(result.data?.count).toBeGreaterThanOrEqual(1);
 
       const results = result.data!.results;
-      const hubbleItem = results.find((item) => item.title.includes('Hubble'));
+      const hubbleItem = results.find(item => item.title.includes('Hubble'));
       expect(hubbleItem).toBeDefined();
       expect(hubbleItem?.title).toBe('Hubble Surveys Cloudy Cluster');
     });
@@ -293,7 +293,7 @@ describe('ApiClient - Integration Tests', () => {
 
       const results = result.data!.results;
       // All items should have NASA feed as parent
-      results.forEach((item) => {
+      results.forEach(item => {
         expect(item.rss_feed.title).toBe('NASA Image of the Day');
       });
     });

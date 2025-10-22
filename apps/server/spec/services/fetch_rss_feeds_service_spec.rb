@@ -14,7 +14,7 @@ RSpec.describe FetchRssFeedsService do
     let(:rss_feed_url_1) { double(:rss_feed_url, id: "uuid-1") }
     let(:rss_feed_url_2) { double(:rss_feed_url, id: "uuid-2") }
     let(:rss_feed_url_3) { double(:rss_feed_url, id: "uuid-3") }
-    let(:rss_feed_urls) { [rss_feed_url_1, rss_feed_url_2, rss_feed_url_3] }
+    let(:rss_feed_urls) { [ rss_feed_url_1, rss_feed_url_2, rss_feed_url_3 ] }
 
     it "enqueues a FetchRssFeedJob for each RSS feed URL" do
       expect(rss_feed_url_model).to receive(:all).and_return(rss_feed_urls)

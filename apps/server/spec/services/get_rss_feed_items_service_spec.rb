@@ -70,7 +70,7 @@ RSpec.describe GetRssFeedItemsService do
       results = service.call
 
       expect(results.count).to eq(3)
-      expect(results.to_a).to eq([@newest_item, @middle_item, @oldest_item])
+      expect(results.to_a).to eq([ @newest_item, @middle_item, @oldest_item ])
     end
 
     it "includes associated rss_feed data" do
