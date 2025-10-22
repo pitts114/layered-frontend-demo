@@ -14,6 +14,9 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
+  # RSS Feed URLs
+  resources :rss_feed_urls, only: [ :index, :new, :create ]
+
   namespace :api do
     # User registration
     post "register", to: "users#create"
@@ -34,5 +37,5 @@ Rails.application.routes.draw do
   end
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "rss_feed_urls#index"
 end

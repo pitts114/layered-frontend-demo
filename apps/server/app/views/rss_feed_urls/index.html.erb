@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RSS Feed URLs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .nav-links {
+      margin-bottom: 20px;
+    }
+    .nav-links a {
+      color: #007bff;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #f8f9fa;
+      font-weight: bold;
+    }
+    tr:hover {
+      background-color: #f8f9fa;
+    }
+    .empty-state {
+      padding: 40px;
+      text-align: center;
+      color: #6c757d;
+    }
+    .url-cell {
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <h1>RSS Feed URLs</h1>
+
+  <div class="nav-links">
+    <%= link_to "Add New Feed", new_rss_feed_url_path %>
+  </div>
+
+  <% if @rss_feed_urls.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>URL</th>
+          <th>Added</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @rss_feed_urls.each do |rss_feed_url| %>
+          <tr>
+            <td class="url-cell"><%= rss_feed_url.url %></td>
+            <td><%= rss_feed_url.created_at.strftime("%B %d, %Y at %I:%M %p") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="empty-state">
+      <p>No RSS feed URLs added yet.</p>
+      <p><%= link_to "Add your first feed", new_rss_feed_url_path %></p>
+    </div>
+  <% end %>
+</body>
+</html>
