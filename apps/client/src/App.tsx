@@ -8,6 +8,8 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { HomePage } from './pages/HomePage';
 import { TestPage } from './pages/TestPage';
+import { RssFeedPage } from './pages/RssFeedPage';
+import { RssFeedItemPage } from './pages/RssFeedItemPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
 function App() {
@@ -67,6 +69,8 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/test" element={<TestPage />} />
+        <Route path="/feed" element={<RssFeedPage />} />
+        <Route path="/feed/:id" element={<RssFeedItemPage />} />
         <Route
           path="/"
           element={
