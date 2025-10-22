@@ -8,7 +8,13 @@ class RssFeedClient
 
   def fetch(url)
     uri = URI(url)
-    response = @http_client.get_response(uri)
+
+    http = @http_client.new(uri.host, uri.port)
+    http.use_ssl = (uri.scheme == "https")
+    http.verify_mode = OpenSSL::SSL::VERIFY_NONE if uri.scheme == "https"
+
+    request = Net::HTTP::Get.new(uri.request_uri)
+    response = http.request(request)
 
     raise "HTTP request failed with status #{response.code}" unless response.is_a?(Net::HTTPSuccess)
 
