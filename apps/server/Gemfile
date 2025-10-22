@@ -37,6 +37,9 @@ gem "solid_cable"
 # Background job processing [https://github.com/sidekiq/sidekiq]
 gem "sidekiq", "~> 7.0"
 
+# Job scheduler [https://github.com/Rykian/clockwork]
+gem "clockwork"
+
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
