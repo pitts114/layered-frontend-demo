@@ -48,6 +48,16 @@ bundle exec rails db:create db:migrate
 bundle exec rails s
 ```
 
+5. Start Sidekiq for background jobs:
+```bash
+bundle exec sidekiq
+```
+
+6. Start Clockwork for scheduled tasks:
+```bash
+bundle exec clockwork config/clockwork.rb
+```
+
 ### Frontend Setup
 
 1. From the project root, install all dependencies for the monorepo:
@@ -65,6 +75,9 @@ npm run dev
 The application should now be running:
 - Frontend: http://localhost:5173 (or the port shown in terminal)
 - Backend API: http://localhost:3000
+
+To see the RSS Feed feature, navigate to http://localhost:5173/feed.
+To access the RSS Feed Admin Page, navigate to http://localhost:3000/rss_feed_urls or http://localhost:3000/
 
 ## Development
 
