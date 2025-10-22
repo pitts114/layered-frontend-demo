@@ -11,9 +11,33 @@ import {
   Flex,
   RssFeedItemPreview,
 } from '@obm/ui-components';
-import { feedApi, type RssFeedItem } from '@obm/domain';
+import { feedApi, type RssFeedItem, selectIsItemRead } from '@obm/domain';
 import { useDebounce } from '../hooks';
-import { useAppDispatch } from '../store/hooks';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+
+// Component to wrap feed item with read status
+const FeedItemWithReadStatus = ({
+  item,
+  onClick
+}: {
+  item: RssFeedItem;
+  onClick: (item: RssFeedItem) => void;
+}) => {
+  const isRead = useAppSelector(state => selectIsItemRead(state, item.id));
+
+  return (
+    <div className={isRead ? 'opacity-60' : ''}>
+      <RssFeedItemPreview
+        title={item.title}
+        description={item.description}
+        image={item.image || undefined}
+        imageAlt={item.title}
+        imagePosition="left"
+        onClick={() => onClick(item)}
+      />
+    </div>
+  );
+};
 
 export const RssFeedPage = () => {
   const navigate = useNavigate();
@@ -142,14 +166,10 @@ export const RssFeedPage = () => {
           {!isLoading && !error && items && items.length > 0 && (
             <Stack direction="vertical" spacing={4}>
               {items.map((item: RssFeedItem) => (
-                <RssFeedItemPreview
+                <FeedItemWithReadStatus
                   key={item.id}
-                  title={item.title}
-                  description={item.description}
-                  image={item.image || undefined}
-                  imageAlt={item.title}
-                  imagePosition="left"
-                  onClick={() => handleItemClick(item)}
+                  item={item}
+                  onClick={handleItemClick}
                 />
               ))}
             </Stack>

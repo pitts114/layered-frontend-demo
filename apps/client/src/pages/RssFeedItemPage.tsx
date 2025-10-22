@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Box,
@@ -10,11 +11,21 @@ import {
   Badge,
 } from '@obm/ui-components';
 import type { RssFeedItem } from '@obm/domain';
+import { markAsRead } from '@obm/domain';
+import { useAppDispatch } from '../store/hooks';
 
 export const RssFeedItemPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const item = location.state?.item as RssFeedItem | undefined;
+
+  // Mark item as read when component mounts
+  useEffect(() => {
+    if (item?.id) {
+      dispatch(markAsRead(item.id));
+    }
+  }, [item?.id, dispatch]);
 
   if (!item) {
     return (

@@ -1,9 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
 import { RssFeedItemPage } from './RssFeedItemPage';
 import type { RssFeedItem } from '@obm/domain';
+import { createTestStore } from '../tests/helpers';
 
 // Mock the router hooks
 const mockNavigate = vi.fn();
@@ -38,9 +40,14 @@ const createMockFeedItem = (): RssFeedItem => ({
   },
 });
 
-// Helper to render with router
+// Helper to render with router and Redux store
 const renderWithRouter = (component: React.ReactElement) => {
-  return render(<BrowserRouter>{component}</BrowserRouter>);
+  const store = createTestStore();
+  return render(
+    <Provider store={store}>
+      <BrowserRouter>{component}</BrowserRouter>
+    </Provider>
+  );
 };
 
 describe('RssFeedItemPage', () => {
