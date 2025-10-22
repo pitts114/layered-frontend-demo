@@ -8,6 +8,10 @@ export type {
   RegisterResponse,
   UserResponse,
   LogoutResponse,
+  RssFeed,
+  RssFeedItem,
+  FeedResponse,
+  SearchResponse,
 } from './apiClient';
 
 export { ApiClient } from './apiClient';

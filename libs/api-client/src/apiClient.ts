@@ -48,6 +48,34 @@ export interface LogoutResponse {
   message: string;
 }
 
+export interface RssFeed {
+  id: string;
+  title: string;
+  description: string;
+  link: string;
+}
+
+export interface RssFeedItem {
+  id: string;
+  title: string;
+  description: string;
+  link: string;
+  guid: string;
+  image: string | null;
+  created_at: string;
+  rss_feed: RssFeed;
+}
+
+export interface FeedResponse {
+  results: RssFeedItem[];
+  count: number;
+}
+
+export interface SearchResponse {
+  results: RssFeedItem[];
+  count: number;
+}
+
 export class ApiClient {
   private baseUrl: string;
 
@@ -119,6 +147,19 @@ export class ApiClient {
 
   getCurrentUser(): Promise<ApiResult<UserResponse>> {
     return this.request<UserResponse>('/api/me', {
+      method: 'GET',
+    });
+  }
+
+  getFeed(): Promise<ApiResult<FeedResponse>> {
+    return this.request<FeedResponse>('/feed', {
+      method: 'GET',
+    });
+  }
+
+  searchFeed(query: string): Promise<ApiResult<SearchResponse>> {
+    const params = new URLSearchParams({ q: query });
+    return this.request<SearchResponse>(`/search?${params.toString()}`, {
       method: 'GET',
     });
   }

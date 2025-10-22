@@ -333,6 +333,197 @@ describe('ApiClient', () => {
     });
   });
 
+  describe('getFeed', () => {
+    it('returns feed items when request succeeds', async () => {
+      const mockResponse = {
+        results: [
+          {
+            id: 'item-1',
+            title: 'NASA discovers water on Mars',
+            description: 'Amazing discovery',
+            link: 'https://nasa.gov/article',
+            guid: 'guid-1',
+            image: 'https://nasa.gov/image.jpg',
+            created_at: '2025-10-22T00:00:00.000Z',
+            rss_feed: {
+              id: 'feed-1',
+              title: 'NASA News',
+              description: 'Latest from NASA',
+              link: 'https://nasa.gov',
+            },
+          },
+        ],
+        count: 1,
+      };
+
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => mockResponse,
+      });
+
+      const result = await apiClient.getFeed();
+
+      expect(result.data).toEqual(mockResponse);
+      expect(result.error).toBeUndefined();
+      expect(fetchMock).toHaveBeenCalledWith('http://localhost:3000/feed', {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+    });
+
+    it('returns empty results when no feed items exist', async () => {
+      const mockResponse = {
+        results: [],
+        count: 0,
+      };
+
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => mockResponse,
+      });
+
+      const result = await apiClient.getFeed();
+
+      expect(result.data).toEqual(mockResponse);
+      expect(result.error).toBeUndefined();
+    });
+
+    it('handles network error when fetching feed', async () => {
+      fetchMock.mockRejectedValueOnce(new Error('Network error'));
+
+      const result = await apiClient.getFeed();
+
+      expect(result.data).toBeUndefined();
+      expect(result.error).toBe('Network error');
+    });
+
+    it('handles server error when fetching feed', async () => {
+      const mockErrorResponse = {
+        error: 'Internal server error',
+      };
+
+      fetchMock.mockResolvedValueOnce({
+        ok: false,
+        status: 500,
+        json: async () => mockErrorResponse,
+      });
+
+      const result = await apiClient.getFeed();
+
+      expect(result.data).toBeUndefined();
+      expect(result.error).toBe('Internal server error');
+    });
+  });
+
+  describe('searchFeed', () => {
+    it('returns search results when query matches', async () => {
+      const mockResponse = {
+        results: [
+          {
+            id: 'item-1',
+            title: 'NASA discovers water on Mars',
+            description: 'Amazing discovery',
+            link: 'https://nasa.gov/article',
+            guid: 'guid-1',
+            image: 'https://nasa.gov/image.jpg',
+            created_at: '2025-10-22T00:00:00.000Z',
+            rss_feed: {
+              id: 'feed-1',
+              title: 'NASA News',
+              description: 'Latest from NASA',
+              link: 'https://nasa.gov',
+            },
+          },
+        ],
+        count: 1,
+      };
+
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => mockResponse,
+      });
+
+      const result = await apiClient.searchFeed('nasa');
+
+      expect(result.data).toEqual(mockResponse);
+      expect(result.error).toBeUndefined();
+      expect(fetchMock).toHaveBeenCalledWith('http://localhost:3000/search?q=nasa', {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+    });
+
+    it('encodes special characters in query parameter', async () => {
+      const mockResponse = {
+        results: [],
+        count: 0,
+      };
+
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => mockResponse,
+      });
+
+      const result = await apiClient.searchFeed('test & special chars');
+
+      expect(result.data).toEqual(mockResponse);
+      expect(result.error).toBeUndefined();
+      expect(fetchMock).toHaveBeenCalledWith(
+        'http://localhost:3000/search?q=test+%26+special+chars',
+        expect.any(Object)
+      );
+    });
+
+    it('returns empty results when no matches found', async () => {
+      const mockResponse = {
+        results: [],
+        count: 0,
+      };
+
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => mockResponse,
+      });
+
+      const result = await apiClient.searchFeed('nonexistent');
+
+      expect(result.data).toEqual(mockResponse);
+      expect(result.error).toBeUndefined();
+    });
+
+    it('handles network error during search', async () => {
+      fetchMock.mockRejectedValueOnce(new Error('Connection timeout'));
+
+      const result = await apiClient.searchFeed('nasa');
+
+      expect(result.data).toBeUndefined();
+      expect(result.error).toBe('Connection timeout');
+    });
+
+    it('handles server error during search', async () => {
+      const mockErrorResponse = {
+        error: 'Database error',
+      };
+
+      fetchMock.mockResolvedValueOnce({
+        ok: false,
+        status: 500,
+        json: async () => mockErrorResponse,
+      });
+
+      const result = await apiClient.searchFeed('test');
+
+      expect(result.data).toBeUndefined();
+      expect(result.error).toBe('Database error');
+    });
+  });
+
   describe('Request Options', () => {
     it('includes credentials for session cookies', async () => {
       fetchMock.mockResolvedValueOnce({
