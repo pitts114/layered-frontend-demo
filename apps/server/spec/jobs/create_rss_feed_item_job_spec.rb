@@ -14,7 +14,7 @@ RSpec.describe CreateRssFeedItemJob, type: :job do
     end
 
     it "calls CreateRssFeedItemService with correct parameters" do
-      service = instance_double(CreateRssFeedItemService)
+      service = double(:service)
 
       expect(CreateRssFeedItemService).to receive(:new).and_return(service)
       expect(service).to receive(:call).with(
