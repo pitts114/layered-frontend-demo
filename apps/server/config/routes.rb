@@ -17,6 +17,9 @@ Rails.application.routes.draw do
   # RSS Feed URLs
   resources :rss_feed_urls, only: [ :index, :new, :create ]
 
+  # Search RSS feed items
+  get "search", to: "search#index"
+
   namespace :api do
     # User registration
     post "register", to: "users#create"
