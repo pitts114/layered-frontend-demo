@@ -12,6 +12,25 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {},
   },
+  viteFinal: async (config) => {
+    return {
+      ...config,
+      server: {
+        ...config.server,
+        fs: {
+          strict: false,
+        },
+      },
+      optimizeDeps: {
+        ...config.optimizeDeps,
+        force: true,
+        esbuildOptions: {
+          ...config.optimizeDeps?.esbuildOptions,
+          preserveSymlinks: true,
+        },
+      },
+    }
+  },
 }
 
 export default config

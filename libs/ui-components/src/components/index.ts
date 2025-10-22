@@ -41,6 +41,7 @@ export * from './Skeleton';
 export * from './Card';
 export * from './Avatar';
 export * from './Tag';
+export * from './RssFeedItemPreview';
 
 // Interactive
 export * from './IconButton';
