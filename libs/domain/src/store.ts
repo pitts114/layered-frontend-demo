@@ -1,11 +1,13 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import counterReducer from './features/counter/counterSlice';
 import authReducer from './features/auth/authSlice';
+import { feedApi } from './features/feed/feedApiSlice';
 import type { Services } from './services';
 
 const rootReducer = combineReducers({
   counter: counterReducer,
   auth: authReducer,
+  [feedApi.reducerPath]: feedApi.reducer,
 });
 
 export function setupStore(services: Services, preloadedState?: Partial<RootState>) {
@@ -17,7 +19,7 @@ export function setupStore(services: Services, preloadedState?: Partial<RootStat
         thunk: {
           extraArgument: services,
         },
-      }),
+      }).concat(feedApi.middleware),
   });
 }
 

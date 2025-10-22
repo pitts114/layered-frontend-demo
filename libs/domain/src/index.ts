@@ -19,3 +19,7 @@ export {
 } from './features/auth/authSlice';
 export type { User, AuthState } from './features/auth/authSlice';
 export { default as authReducer } from './features/auth/authSlice';
+
+// Feed API
+export { feedApi } from './features/feed/feedApiSlice';
+export type { RssFeed, RssFeedItem, FeedResponse, SearchResponse } from '@obm/api-client';
