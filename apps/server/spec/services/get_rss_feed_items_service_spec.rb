@@ -1,21 +1,6 @@
 require "rails_helper"
 
 RSpec.describe GetRssFeedItemsService do
-  describe "#call" do
-    let(:rss_feed_item_model) { double(:rss_feed_item_model) }
-    let(:service) { described_class.new(rss_feed_item_model: rss_feed_item_model) }
-
-    it "returns all RSS feed items ordered by created_at desc with rss_feed included" do
-      results = double(:results)
-
-      expect(rss_feed_item_model).to receive_message_chain(:includes, :order).and_return(results)
-
-      result = service.call
-
-      expect(result).to eq(results)
-    end
-  end
-
   describe "#call - integration test" do
     let(:service) { described_class.new }
 

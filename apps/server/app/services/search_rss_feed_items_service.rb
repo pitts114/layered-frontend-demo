@@ -1,12 +1,8 @@
 class SearchRssFeedItemsService
-  def initialize(rss_feed_item_model: RssFeedItem)
-    @rss_feed_item_model = rss_feed_item_model
-  end
-
   def call(query:)
-    return @rss_feed_item_model.none if query.blank?
+    return RssFeedItem.none if query.blank?
 
-    @rss_feed_item_model
+    RssFeedItem
       .joins(:rss_feed)
       .where(
         "rss_feeds.title ILIKE :term OR rss_feed_items.title ILIKE :term OR rss_feed_items.description ILIKE :term",
@@ -18,6 +14,6 @@ class SearchRssFeedItemsService
   private
 
   def sanitize_query(query)
-    @rss_feed_item_model.sanitize_sql_like(query)
+    RssFeedItem.sanitize_sql_like(query)
   end
 end

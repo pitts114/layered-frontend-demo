@@ -2,15 +2,10 @@ require "rails_helper"
 
 RSpec.describe RssFeedParserService do
   describe "#call" do
-    let(:xml_parser) { double(:xml_parser) }
-    let(:service) { described_class.new(xml_parser: xml_parser) }
+    let(:service) { described_class.new }
     let(:xml_string) { File.read(Rails.root.join("spec/fixtures/nasa_rss_feed.xml")) }
 
     it "parses feed metadata and items correctly" do
-      parsed_doc = Nokogiri::XML(xml_string)
-
-      expect(xml_parser).to receive(:parse).with(xml_string).and_return(parsed_doc)
-
       result = service.call(xml_string)
 
       expect(result[:feed]).to eq(

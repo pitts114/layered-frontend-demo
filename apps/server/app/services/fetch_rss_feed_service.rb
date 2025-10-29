@@ -3,19 +3,17 @@ class FetchRssFeedService
     rss_feed_client: RssFeedClient.new,
     parser_service: RssFeedParserService.new,
     create_feed_service: CreateRssFeedService.new,
-    create_item_service: CreateRssFeedItemService.new,
-    rss_feed_url_model: RssFeedUrl
+    create_item_service: CreateRssFeedItemService.new
   )
     @rss_feed_client = rss_feed_client
     @parser_service = parser_service
     @create_feed_service = create_feed_service
     @create_item_service = create_item_service
-    @rss_feed_url_model = rss_feed_url_model
   end
 
   def call(rss_feed_url_id:)
     # Look up the RSS feed URL
-    rss_feed_url = @rss_feed_url_model.find(rss_feed_url_id)
+    rss_feed_url = RssFeedUrl.find(rss_feed_url_id)
 
     # Fetch XML from URL
     xml = @rss_feed_client.fetch(rss_feed_url.url)

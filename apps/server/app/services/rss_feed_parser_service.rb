@@ -1,13 +1,12 @@
 require "nokogiri"
 
 class RssFeedParserService
-  def initialize(xml_parser: Nokogiri::XML, sanitizer: HtmlSanitizerService.new)
-    @xml_parser = xml_parser
+  def initialize(sanitizer: HtmlSanitizerService.new)
     @sanitizer = sanitizer
   end
 
   def call(xml_string)
-    doc = @xml_parser.parse(xml_string)
+    doc = Nokogiri::XML.parse(xml_string)
 
     {
       feed: parse_feed_metadata(doc),

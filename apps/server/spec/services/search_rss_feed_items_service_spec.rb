@@ -1,56 +1,6 @@
 require "rails_helper"
 
 RSpec.describe SearchRssFeedItemsService do
-  describe "#call" do
-    let(:rss_feed_item_model) { double(:rss_feed_item_model) }
-    let(:service) { described_class.new(rss_feed_item_model: rss_feed_item_model) }
-
-    let(:query) { "nasa" }
-    let(:joined_relation) { double(:joined_relation) }
-    let(:where_relation) { double(:where_relation) }
-    let(:results) { double(:results) }
-
-    context "when query is present" do
-      it "performs search across feed title, item title, and item description" do
-        expect(rss_feed_item_model).to receive(:sanitize_sql_like).with(query).and_return(query)
-        expect(rss_feed_item_model).to receive(:joins).with(:rss_feed).and_return(joined_relation)
-        expect(joined_relation).to receive(:where).with(
-          "rss_feeds.title ILIKE :term OR rss_feed_items.title ILIKE :term OR rss_feed_items.description ILIKE :term",
-          term: "%nasa%"
-        ).and_return(where_relation)
-        expect(where_relation).to receive(:order).with(created_at: :desc).and_return(results)
-
-        result = service.call(query: query)
-
-        expect(result).to eq(results)
-      end
-    end
-
-    context "when query is blank" do
-      it "returns empty relation" do
-        empty_relation = double(:empty_relation)
-
-        expect(rss_feed_item_model).to receive(:none).and_return(empty_relation)
-
-        result = service.call(query: "")
-
-        expect(result).to eq(empty_relation)
-      end
-    end
-
-    context "when query is nil" do
-      it "returns empty relation" do
-        empty_relation = double(:empty_relation)
-
-        expect(rss_feed_item_model).to receive(:none).and_return(empty_relation)
-
-        result = service.call(query: nil)
-
-        expect(result).to eq(empty_relation)
-      end
-    end
-  end
-
   describe "#call - integration test" do
     let(:service) { described_class.new }
 

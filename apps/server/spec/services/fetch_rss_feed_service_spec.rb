@@ -6,21 +6,18 @@ RSpec.describe FetchRssFeedService do
     let(:parser_service) { double(:parser_service) }
     let(:create_feed_service) { double(:create_feed_service) }
     let(:create_item_service) { double(:create_item_service) }
-    let(:rss_feed_url_model) { double(:rss_feed_url_model) }
 
     let(:service) do
       described_class.new(
         rss_feed_client: rss_feed_client,
         parser_service: parser_service,
         create_feed_service: create_feed_service,
-        create_item_service: create_item_service,
-        rss_feed_url_model: rss_feed_url_model
+        create_item_service: create_item_service
       )
     end
 
     let(:url) { "https://www.nasa.gov/feeds/iotd-feed/" }
-    let(:rss_feed_url_id) { "url-uuid-123" }
-    let(:rss_feed_url) { double(:rss_feed_url, url: url) }
+    let(:rss_feed_url) { RssFeedUrl.create!(url: url) }
     let(:xml_string) { "<rss>...</rss>" }
 
     let(:parsed_data) do
@@ -55,9 +52,6 @@ RSpec.describe FetchRssFeedService do
     let(:feed_item) { double(:feed_item) }
 
     it "fetches, parses, creates feed and items" do
-      # Step 0: Look up RSS feed URL
-      expect(rss_feed_url_model).to receive(:find).with(rss_feed_url_id).and_return(rss_feed_url)
-
       # Step 1: Fetch XML
       expect(rss_feed_client).to receive(:fetch).with(url).and_return(xml_string)
 
@@ -66,7 +60,7 @@ RSpec.describe FetchRssFeedService do
 
       # Step 3: Create feed
       expect(create_feed_service).to receive(:call).with(
-        rss_feed_url_id: rss_feed_url_id,
+        rss_feed_url_id: rss_feed_url.id,
         title: "NASA Image of the Day",
         description: "The latest NASA Image of the Day",
         link: "https://www.nasa.gov/image-of-the-day/"
@@ -93,7 +87,7 @@ RSpec.describe FetchRssFeedService do
         image: "https://www.nasa.gov/image2.jpg"
       ).and_return(feed_item)
 
-      result = service.call(rss_feed_url_id: rss_feed_url_id)
+      result = service.call(rss_feed_url_id: rss_feed_url.id)
 
       expect(result).to eq(feed)
     end
